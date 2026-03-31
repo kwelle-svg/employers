@@ -10,5 +10,6 @@ class Employee(Base):
     last_name = Column(String(50))
     birth_date = Column(Date)
     salary = Column(Numeric(10, 2))
-    # departament_id = Column()
+    email = Column(String, unique=True)
+    hashed_password = Column(String(255))
     hired = Column(Date, default=datetime.today().strftime('%Y-%m-%d'))
