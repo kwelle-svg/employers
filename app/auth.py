@@ -11,9 +11,13 @@ def get_password_hash(password):
 
 from datetime import datetime, timedelta, timezone
 from jose import jwt
+from dotenv import load_dotenv
+import os
 
-from .config import SECRET_KEY
-ALGHORITM = "HS256"
+load_dotenv()
+
+SECRET_KEY = os.getenv('SECRET_KEY')
+ALGHORITM = os.getenv('ALGHORITM')
 
 def create_access_token(data: dict):
     to_encode = data.copy()
@@ -30,9 +34,20 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="token")
 async def get_current_user(token: str = Depends(oauth2_scheme)):
     try:
         payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGHORITM])
-        username: str = payload.get("sub")
-        if username is None:
+        email: str = payload.get("sub")
+        if email is None:
             raise HTTPException(status_code=401)
-        return username
+        return email
     except:
         raise HTTPException(status_code=401, detail="Could not validate credentials")
+    
+
+# def check_admin_privilege(current_user = Depends(get_current_user)):
+#     if current_user.role != 'admin':
+#         raise HTTPException(
+#             status_code=status.HTTP_403_FORBIDDEN,
+#             detail="You have no permission"
+#         )
+#     return current_user
+
+

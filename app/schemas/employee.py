@@ -11,3 +11,4 @@ class EmployeeBase(BaseModel):
     email: str
     hashed_password: str 
     hired: date
+    role_id: int
