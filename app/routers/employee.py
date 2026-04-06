@@ -31,7 +31,7 @@ class RoleChecker:
             raise HTTPException(status_code=403, detail="Access denied")
         return user
 
-allow_moderator = RoleChecker(["admin"]) # ПОМЕНЯТЬ НА НОРМАЛЬНЫЙ ОБРАБОТЧИК МЕЖДУ ROLES И АЙДИ
+allow_moderator = RoleChecker(["admin"])
 
 
 @router.post("/create")
